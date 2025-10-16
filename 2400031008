@@ -1,0 +1,44 @@
+import React, { useState, useEffect } from 'react';
+
+const StudentInfo = () => {
+  const [isWideScreen, setIsWideScreen] = useState(window.innerWidth > 768);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsWideScreen(window.innerWidth > 768);
+    };
+
+    window.addEventListener('resize', handleResize);
+
+    // Cleanup listener on component unmount
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const student = {
+    name: "John Doe",
+    age: 21,
+    course: "Computer Science",
+    email: "john.doe@example.com"
+  };
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: isWideScreen ? 'row' : 'column',
+        gap: '20px',
+        padding: '10px',
+        border: '1px solid #ccc',
+        maxWidth: '600px',
+        margin: 'auto'
+      }}
+    >
+      <div><strong>Name:</strong> {student.name}</div>
+      <div><strong>Age:</strong> {student.age}</div>
+      <div><strong>Course:</strong> {student.course}</div>
+      <div><strong>Email:</strong> {student.email}</div>
+    </div>
+  );
+};
+
+export default StudentInfo;
